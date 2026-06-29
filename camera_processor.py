@@ -24,8 +24,6 @@ class CameraProcessor:
         
         # Initialize stats by reading the first frame
         self.initialize_stats()
-        
-        self.cap = None
 
     def initialize_stats(self):
         """Read a single frame to initialize the stats cache."""
@@ -108,28 +106,25 @@ class CameraProcessor:
 
     def gen_frames(self):
         """Generates MJPEG frames for Flask streaming."""
-        # Open capture when streaming starts
-        self.cap = cv2.VideoCapture(self.video_path)
-            
-        while True:
-            success, img = self.cap.read()
-            if not success:
-                # Loop video
-                self.cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-                continue
+        # Use a local VideoCapture to make it thread-safe
+        cap = cv2.VideoCapture(self.video_path)
+        try:
+            while True:
+                success, img = cap.read()
+                if not success:
+                    # Loop video
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    continue
+                    
+                available, occupied, _ = self.check_spaces(img)
                 
-            available, occupied, _ = self.check_spaces(img)
-            
-            # Encode frame to JPEG
-            ret, buffer = cv2.imencode('.jpg', img)
-            if not ret:
-                continue
-                
-            frame = buffer.tobytes()
-            yield (b'--frame\r\n'
-                   b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
-            
-    def release(self):
-        if self.cap and self.cap.isOpened():
-            self.cap.release()
-            self.cap = None
+                # Encode frame to JPEG
+                ret, buffer = cv2.imencode('.jpg', img)
+                if not ret:
+                    continue
+                    
+                frame = buffer.tobytes()
+                yield (b'--frame\r\n'
+                       b'Content-Type: image/jpeg\r\n\r\n' + frame + b'\r\n')
+        finally:
+            cap.release()
