@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkify | AI Parking Slot Analyzer</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Content (Full Width) -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Intelligent Parking Management System</h1>
+                    <p>Computer Vision Powered Real-time Occupancy Tracker</p>
+                </div>
+                <div class="system-status">
+                    <span class="pulse-indicator"></span>
+                    <span class="status-text">System Active</span>
+                </div>
+            </header>
+
+            <!-- Stats Overview Cards -->
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon total">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Total Capacity</h3>
+                        <p id="stat-total">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon available">
+                        <i class="fa-solid fa-circle-check"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Available Slots</h3>
+                        <p id="stat-available">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon occupied">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Occupied Slots</h3>
+                        <p id="stat-occupied">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon rate">
+                        <i class="fa-solid fa-percent"></i>
+                    </div>
+                    <div class="stat-details">
+                        <h3>Occupancy Rate</h3>
+                        <p id="stat-rate">-</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Content Layout -->
+            <div class="dashboard-layout">
+                <!-- Video Stream Section -->
+                <div class="panel video-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-circle-dot live-icon"></i> Live Camera Monitor</h2>
+                        <div class="camera-selector">
+                            <button class="cam-btn active" data-cam="1">Camera 1</button>
+                            <button class="cam-btn" data-cam="2">Camera 2</button>
+                            <button class="cam-btn" data-cam="3">Camera 3</button>
+                        </div>
+                    </div>
+                    <div class="video-container">
+                        <img id="video-stream" src="{{ url_for('video_feed', camera_id=1) }}" alt="Parking Camera Stream">
+                        <div class="video-overlay">
+                            <span id="current-camera-label">Camera 1 Feed</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Table Summary Section -->
+                <div class="panel table-panel">
+                    <div class="panel-header">
+                        <h2><i class="fa-solid fa-list-ul"></i> Zone Summary</h2>
+                    </div>
+                    <div class="table-container">
+                        <table class="summary-table">
+                            <thead>
+                                <tr>
+                                    <th>Zone</th>
+                                    <th>Status</th>
+                                    <th>Total</th>
+                                    <th>Available</th>
+                                    <th>Occupied</th>
+                                    <th>Usage</th>
+                                </tr>
+                            </thead>
+                            <tbody id="table-body">
+                                <tr>
+                                    <td>Camera 1 (Main Entrance)</td>
+                                    <td><span class="badge active">Live</span></td>
+                                    <td id="c1-total">-</td>
+                                    <td id="c1-available">-</td>
+                                    <td id="c1-occupied">-</td>
+                                    <td id="c1-usage">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Camera 2 (North Lot)</td>
+                                    <td><span class="badge active">Live</span></td>
+                                    <td id="c2-total">-</td>
+                                    <td id="c2-available">-</td>
+                                    <td id="c2-occupied">-</td>
+                                    <td id="c2-usage">-</td>
+                                </tr>
+                                <tr>
+                                    <td>Camera 3 (South Lot)</td>
+                                    <td><span class="badge active">Live</span></td>
+                                    <td id="c3-total">-</td>
+                                    <td id="c3-available">-</td>
+                                    <td id="c3-occupied">-</td>
+                                    <td id="c3-usage">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer -->
+            <footer class="footer" style="text-align: center; margin-top: 3rem; padding: 1.5rem 0; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.95rem;">
+                <p>Developed by <strong style="color: var(--text-primary);">Ummadishetty Sarath Chandra</strong></p>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
